@@ -1,31 +1,21 @@
-import { useEffect, useState } from "react";
-import apiClient from "../services/api-client";
-interface Game {
-  id: number;
-  name: string;
-}
-interface FetchGamesResponse {
-  count: number;
-  results: Game[];
-}
+import { SimpleGrid } from "@chakra-ui/react";
+import useGames from "../components/hooks/useGames";
+import GameCard from "./GameCard";
 
 const GameGrid = () => {
-  const [games, setgames] = useState<Game[]>([]);
-  const [error, seterror] = useState("");
-  useEffect(() => {
-    apiClient
-      .get<FetchGamesResponse>("/games")
-      .then((res) => setgames(res.data.results))
-      .catch((err) => seterror(err.message));
-  });
+  const { games, error } = useGames();
   return (
     <>
       {error && <p>{error}</p>}
-      <ul>
+      <SimpleGrid
+        columns={{ s: 1, md: 2, l: 3, xl: 4 }}
+        spacing={10}
+        padding={10}
+      >
         {games.map((game) => (
-          <li key={game.id}>{game.name}</li>
+          <GameCard key={game.id} game={game} />
         ))}
-      </ul>
+      </SimpleGrid>
     </>
   );
 };
