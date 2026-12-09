@@ -22,22 +22,28 @@ interface FetchGamesResponse {
 const useGames = () => {
   const [games, setGames] = useState<Game[]>([]);
   const [error, setError] = useState("");
+  const [isloading, setloading] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
+    setloading(true);
     apiClient
       .get<FetchGamesResponse>("/games", { signal: controller.signal })
-      .then((res) => setGames(res.data.results))
+      .then((res) => {
+        setGames(res.data.results);
+        setloading(false);
+      })
       .catch((err) => {
         if (err instanceof CanceledError) return;
 
         setError(err.message);
+        setloading(false);
       });
 
     return () => controller.abort();
   }, []);
 
-  return { games, error };
+  return { games, error, isloading };
 };
 
 export default useGames;
