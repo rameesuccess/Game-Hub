@@ -4,6 +4,7 @@ import Genre from "./components/hooks/useGenere";
 import NavBar from "./components/NabBar";
 import GameGrid from "./components/GameGrid";
 import GenereList from "./components/GenereList";
+import PlatformSelector from "./components/PlatformSelector";
 
 function App() {
   const [selectedGenre, setSelectedGenre] = useState<
@@ -33,6 +34,7 @@ function App() {
       </Show>
 
       <GridItem area="main">
+        <PlatformSelector />
         <GameGrid selectedGenre={selectedGenre} />
       </GridItem>
     </Grid>
