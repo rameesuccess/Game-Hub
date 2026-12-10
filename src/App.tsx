@@ -1,20 +1,16 @@
 import { Grid, GridItem, Show } from "@chakra-ui/react";
 import { useState } from "react";
-import Genre from "./components/hooks/useGenere";
 import NavBar from "./components/NabBar";
 import GameGrid from "./components/GameGrid";
 import GenereList from "./components/GenereList";
 import PlatformSelector from "./components/PlatformSelector";
-import type { Platform } from "./components/hooks/usePlatforms";
+import type { GameQuery } from "./types/GameQuery";
 
 function App() {
-  const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(
-    null,
-  );
-
-  const [selectedGenre, setSelectedGenre] = useState<
-    ReturnType<typeof Genre>["data"][number] | null
-  >(null);
+  const [gameQuery, setGameQuery] = useState<GameQuery>({
+    genre: null,
+    platform: null,
+  });
 
   return (
     <Grid
@@ -34,22 +30,29 @@ function App() {
       <Show above="lg">
         <GridItem area="aside" paddingX="5">
           <GenereList
-            selectedGenre={selectedGenre}
-            onSelectGenre={setSelectedGenre}
+            selectedGenre={gameQuery.genre}
+            onSelectGenre={(genre) =>
+              setGameQuery((currentQuery) => ({
+                ...currentQuery,
+                genre,
+              }))
+            }
           />
         </GridItem>
       </Show>
 
       <GridItem area="main">
         <PlatformSelector
-          selectedPlatform={selectedPlatform}
-          onSelectPlatform={setSelectedPlatform}
+          selectedPlatform={gameQuery.platform}
+          onSelectPlatform={(platform) =>
+            setGameQuery((currentQuery) => ({
+              ...currentQuery,
+              platform,
+            }))
+          }
         />
 
-        <GameGrid
-          selectedPlatform={selectedPlatform}
-          selectedGenre={selectedGenre}
-        />
+        <GameGrid gameQuery={gameQuery} />
       </GridItem>
     </Grid>
   );
