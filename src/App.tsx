@@ -1,10 +1,11 @@
-import { Grid, GridItem, Show } from "@chakra-ui/react";
+import { Grid, GridItem, HStack, Show } from "@chakra-ui/react";
 import { useState } from "react";
 import NavBar from "./components/NabBar";
 import GameGrid from "./components/GameGrid";
 import GenereList from "./components/GenereList";
 import PlatformSelector from "./components/PlatformSelector";
 import type { GameQuery } from "./types/GameQuery";
+import SortSelector from "./components/SortSelector";
 
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({
@@ -42,16 +43,18 @@ function App() {
       </Show>
 
       <GridItem area="main">
-        <PlatformSelector
-          selectedPlatform={gameQuery.platform}
-          onSelectPlatform={(platform) =>
-            setGameQuery((currentQuery) => ({
-              ...currentQuery,
-              platform,
-            }))
-          }
-        />
-
+        <HStack spacing={5} paddingLeft={10} marginBottom={5}>
+          <PlatformSelector
+            selectedPlatform={gameQuery.platform}
+            onSelectPlatform={(platform) =>
+              setGameQuery((currentQuery) => ({
+                ...currentQuery,
+                platform,
+              }))
+            }
+          />
+          <SortSelector />
+        </HStack>
         <GameGrid gameQuery={gameQuery} />
       </GridItem>
     </Grid>
