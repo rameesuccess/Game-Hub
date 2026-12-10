@@ -1,17 +1,32 @@
 import { Menu, MenuButton, MenuItem, MenuList, Button } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
-import usePlatforms from "./hooks/usePlatforms";
-const PlatformSelector = () => {
-  const { data, error } = usePlatforms();
+import usePlatforms, { type Platform } from "./hooks/usePlatforms";
+
+interface Props {
+  selectedPlatform: Platform | null;
+  onSelectPlatform: (platform: Platform) => void;
+}
+
+const PlatformSelector = ({ onSelectPlatform, selectedPlatform }: Props) => {
+  const { data, error, isLoading } = usePlatforms();
+
   if (error) return null;
+  if (isLoading) return <p>Loading platforms...</p>;
+
   return (
     <Menu>
       <MenuButton as={Button} rightIcon={<BsChevronDown />}>
-        Platorm
+        {selectedPlatform?.name || "Platform"}
       </MenuButton>
+
       <MenuList>
         {data.map((platform) => (
-          <MenuItem key={platform.id}>{platform.name}</MenuItem>
+          <MenuItem
+            key={platform.id}
+            onClick={() => onSelectPlatform(platform)}
+          >
+            {platform.name}
+          </MenuItem>
         ))}
       </MenuList>
     </Menu>
