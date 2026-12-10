@@ -1,7 +1,9 @@
-import { HStack, Image, List, ListItem, Text } from "@chakra-ui/react";
+import { HStack, Image, List, ListItem, Spinner, Text } from "@chakra-ui/react";
 import useGenres from "./hooks/useGenere";
 const GenereList = () => {
-  const { data } = useGenres();
+  const { data, isLoading, error } = useGenres();
+  if (error) return null;
+  if (isLoading) return <Spinner />;
   function getCropedImageUrl(image_background: string): string | undefined {
     return image_background.replace("/media/", "/media/crop/600/400/");
   }
