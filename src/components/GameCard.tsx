@@ -1,6 +1,6 @@
 import { Card, CardBody, Heading, HStack, Image } from "@chakra-ui/react";
 import type { Game } from "../components/hooks/useGames";
-import PlatformIconList from "./platformIconList";
+import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
 import getCropedImageurl from "../services/image-url";
 interface Props {
@@ -13,7 +13,7 @@ const GameCard = ({ game }: Props) => {
       <Image src={getCropedImageurl(game.background_image)} />
       <CardBody>
         <Heading fontSize="1xl">{game.name}</Heading>
-        <HStack justifyContent="space-between">
+        <HStack justifyContent="space-between" marginBottom={3}>
           {" "}
           <PlatformIconList
             platforms={game.parent_platforms.map((p) => p.platform)}
