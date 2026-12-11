@@ -11,6 +11,7 @@ function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({
     genre: null,
     platform: null,
+    sortOrder: "",
   });
 
   return (
@@ -53,7 +54,16 @@ function App() {
               }))
             }
           />
-          <SortSelector />
+
+          <SortSelector
+            sortOrder={gameQuery.sortOrder}
+            onSelectSortOrder={(sortOrder) =>
+              setGameQuery((currentQuery) => ({
+                ...currentQuery,
+                sortOrder,
+              }))
+            }
+          />
         </HStack>
         <GameGrid gameQuery={gameQuery} />
       </GridItem>
