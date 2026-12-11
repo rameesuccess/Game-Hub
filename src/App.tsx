@@ -12,6 +12,7 @@ function App() {
     genre: null,
     platform: null,
     sortOrder: "",
+    SearchText: "",
   });
 
   return (
@@ -26,7 +27,14 @@ function App() {
       }}
     >
       <GridItem area="nav">
-        <NavBar />
+        <NavBar
+          onSearch={(searchText) =>
+            setGameQuery((currentQuery) => ({
+              ...currentQuery,
+              SearchText: searchText,
+            }))
+          }
+        />
       </GridItem>
 
       <Show above="lg">

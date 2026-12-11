@@ -18,9 +18,15 @@ const useGames = (gameQuery: GameQuery) =>
         genres: gameQuery.genre?.id,
         platforms: gameQuery.platform?.id,
         ordering: gameQuery.sortOrder,
+        search: gameQuery.SearchText,
       },
     },
-    [gameQuery.genre?.id, gameQuery.platform?.id, gameQuery.sortOrder],
+    [
+      gameQuery.genre?.id,
+      gameQuery.platform?.id,
+      gameQuery.sortOrder,
+      gameQuery.SearchText,
+    ],
   );
 
 export default useGames;
