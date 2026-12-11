@@ -3,6 +3,7 @@ import type { Game } from "../components/hooks/useGames";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
 import getCropedImageurl from "../services/image-url";
+import Emoji from "./Emoji";
 interface Props {
   game: Game;
 }
@@ -12,7 +13,10 @@ const GameCard = ({ game }: Props) => {
     <Card borderRadius={10} overflow="hidden">
       <Image src={getCropedImageurl(game.background_image)} />
       <CardBody>
-        <Heading fontSize="1xl">{game.name}</Heading>
+        <Heading fontSize="1xl">
+          {game.name}
+          <Emoji rating={game.rating_top} />
+        </Heading>
         <HStack justifyContent="space-between" marginBottom={3}>
           {" "}
           <PlatformIconList
