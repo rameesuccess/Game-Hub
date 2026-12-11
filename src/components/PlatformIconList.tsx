@@ -10,7 +10,7 @@ import { MdPhoneIphone } from "react-icons/md";
 import { BsNintendoSwitch, BsGlobe } from "react-icons/bs";
 import { HStack, Icon } from "@chakra-ui/react";
 import type { IconType } from "react-icons";
-import type { Platform } from "./hooks/useGames";
+import type { Platform } from "./hooks/usePlatforms";
 
 interface Props {
   platforms: Platform[];
@@ -43,14 +43,19 @@ const PlatformIconList = ({ platforms }: Props) => {
 
   return (
     <HStack marginY={10}>
-      {platforms.map((platform) => (
-        <Icon
-          key={platform.id}
-          as={iconMap[platform.slug]}
-          color={colorMap[platform.slug] || "gray.500"}
-          fill={colorMap[platform.slug] || "gray.500"}
-        />
-      ))}
+      {platforms.map((platform) => {
+        const slug = (platform as Platform & { slug?: string }).slug;
+        const color = (slug && colorMap[slug]) || "gray.500";
+
+        return (
+          <Icon
+            key={platform.id}
+            as={slug ? iconMap[slug] : undefined}
+            color={color}
+            fill={color}
+          />
+        );
+      })}
     </HStack>
   );
 };
