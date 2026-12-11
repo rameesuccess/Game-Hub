@@ -1,4 +1,4 @@
-import { Grid, GridItem, HStack, Show } from "@chakra-ui/react";
+import { Grid, GridItem, Flex, Show, Box } from "@chakra-ui/react";
 import { useState } from "react";
 import NavBar from "./components/NabBar";
 import GameGrid from "./components/GameGrid";
@@ -44,17 +44,19 @@ function App() {
       </Show>
 
       <GridItem area="main">
-        <HStack spacing={5} paddingLeft={10} marginBottom={5}>
-          <PlatformSelector
-            selectedPlatform={gameQuery.platform}
-            onSelectPlatform={(platform) =>
-              setGameQuery((currentQuery) => ({
-                ...currentQuery,
-                platform,
-              }))
-            }
-          />
-
+        <Flex paddingLeft={10} marginBottom={5}>
+          <Box marginRight={5}>
+            {" "}
+            <PlatformSelector
+              selectedPlatform={gameQuery.platform}
+              onSelectPlatform={(platform) =>
+                setGameQuery((currentQuery) => ({
+                  ...currentQuery,
+                  platform,
+                }))
+              }
+            />
+          </Box>
           <SortSelector
             sortOrder={gameQuery.sortOrder}
             onSelectSortOrder={(sortOrder) =>
@@ -64,7 +66,7 @@ function App() {
               }))
             }
           />
-        </HStack>
+        </Flex>
         <GameGrid gameQuery={gameQuery} />
       </GridItem>
     </Grid>
