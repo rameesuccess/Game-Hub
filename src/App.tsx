@@ -6,6 +6,7 @@ import GenereList from "./components/GenereList";
 import PlatformSelector from "./components/PlatformSelector";
 import type { GameQuery } from "./types/GameQuery";
 import SortSelector from "./components/SortSelector";
+import GameHeading from "./components/GameHeading";
 
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({
@@ -52,9 +53,10 @@ function App() {
       </Show>
 
       <GridItem area="main">
-        <Flex paddingLeft={10} marginBottom={5}>
-          <Box marginRight={5}>
-            {" "}
+        <Box paddingX={10}>
+          <GameHeading gameQuery={gameQuery} />
+
+          <Flex gap="5" marginBottom={5}>
             <PlatformSelector
               selectedPlatform={gameQuery.platform}
               onSelectPlatform={(platform) =>
@@ -64,17 +66,19 @@ function App() {
                 }))
               }
             />
-          </Box>
-          <SortSelector
-            sortOrder={gameQuery.sortOrder}
-            onSelectSortOrder={(sortOrder) =>
-              setGameQuery((currentQuery) => ({
-                ...currentQuery,
-                sortOrder,
-              }))
-            }
-          />
-        </Flex>
+
+            <SortSelector
+              sortOrder={gameQuery.sortOrder}
+              onSelectSortOrder={(sortOrder) =>
+                setGameQuery((currentQuery) => ({
+                  ...currentQuery,
+                  sortOrder,
+                }))
+              }
+            />
+          </Flex>
+        </Box>
+
         <GameGrid gameQuery={gameQuery} />
       </GridItem>
     </Grid>
