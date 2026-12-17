@@ -9,7 +9,7 @@ import {
 } from "@chakra-ui/react";
 import useGenres from "./hooks/useGenere";
 
-type Genre = ReturnType<typeof useGenres>["data"][number];
+type Genre = NonNullable<ReturnType<typeof useGenres>["data"]>["results"][number];
 
 interface Props {
   onSelectGenre: (genre: Genre) => void;
@@ -25,6 +25,7 @@ const GenereList = ({ selectedGenre, onSelectGenre }: Props) => {
 
   if (error) return null;
   if (isLoading) return <Spinner />;
+  if (!data) return null;
 
   return (
     <>
@@ -33,7 +34,7 @@ const GenereList = ({ selectedGenre, onSelectGenre }: Props) => {
       </Heading>
 
       <List>
-        {data.map((genre) => {
+        {data.results.map((genre) => {
           const isSelected = genre.id === selectedGenre?.id;
 
           return (

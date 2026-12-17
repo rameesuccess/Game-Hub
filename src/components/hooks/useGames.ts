@@ -1,6 +1,8 @@
-import useData from "./useData";
+import type { FetchResponse } from "../../services/api-client";
 import type { GameQuery } from "../../types/GameQuery";
 import type { Platform } from "./usePlatforms";
+import { useQuery } from "@tanstack/react-query";
+import apiClient from "../../services/api-client";
 
 export interface Game {
   id: number;
@@ -13,22 +15,19 @@ export interface Game {
 }
 
 const useGames = (gameQuery: GameQuery) =>
-  useData<Game>(
-    "/games",
-    {
-      params: {
-        genres: gameQuery.genre?.id,
-        platforms: gameQuery.platform?.id,
-        ordering: gameQuery.sortOrder,
-        search: gameQuery.SearchText,
-      },
-    },
-    [
-      gameQuery.genre?.id,
-      gameQuery.platform?.id,
-      gameQuery.sortOrder,
-      gameQuery.SearchText,
-    ],
-  );
+  useQuery<FetchResponse<Game>, Error>({
+    queryKey: ["games", gameQuery],
+    queryFn: () =>
+      apiClient
+        .get<FetchResponse<Game>>("/games", {
+          params: {
+            genres: gameQuery.genre?.id,
+            parent_platforms: gameQuery.platform?.id,
+            ordering: gameQuery.sortOrder,
+            search: gameQuery.SearchText,
+          },
+        })
+        .then((res) => res.data),
+  });
 
 export default useGames;
