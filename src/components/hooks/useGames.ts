@@ -1,7 +1,7 @@
 import type { FetchResponse } from "../../services/api-client";
 import type { GameQuery } from "../../types/GameQuery";
 
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import APIClient from "../../services/api-client";
 
 export interface platform {
