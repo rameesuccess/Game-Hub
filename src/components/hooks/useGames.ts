@@ -3,6 +3,7 @@ import type { GameQuery } from "../../types/GameQuery";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 import APIClient from "../../services/api-client";
+import ms from "ms";
 
 export interface platform {
   id: number;
@@ -35,7 +36,7 @@ const useGames = (gameQuery: GameQuery) =>
       }),
     getNextPageParam: (_lastPage, allPages) =>
       _lastPage.next ? allPages.length + 1 : undefined,
-    staleTime: 24 * 60 * 60 * 60 * 1000,
+    staleTime: ms("24h"),
   });
 
 export default useGames;
