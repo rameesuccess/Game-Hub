@@ -42,8 +42,8 @@ function App() {
         </GridItem>
       </Show>
 
-      <GridItem area="main">
-        <Box paddingX={10}>
+      <GridItem area="main" paddingX={10}>
+        <Box>
           <GameHeading gameQuery={gameQuery} />
 
           <Flex gap="5" marginBottom={5}>
