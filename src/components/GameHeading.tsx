@@ -5,7 +5,7 @@ interface props {
 }
 
 const GameHeading = ({ gameQuery }: props) => {
-  const heading = `${gameQuery.platform?.name || ""} ${gameQuery.genre?.name || ""} Games`;
+  const heading = `${gameQuery.platformId || ""} ${gameQuery.genreId || ""} Games`;
   return (
     <Heading as="h1" marginY={2} fontSize="5xl">
       {heading}

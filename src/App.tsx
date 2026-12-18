@@ -9,12 +9,14 @@ import SortSelector from "./components/SortSelector";
 import GameHeading from "./components/GameHeading";
 
 function App() {
-  const [gameQuery, setGameQuery] = useState<GameQuery>({
-    genre: null,
-    platform: null,
-    sortOrder: "",
-    SearchText: "",
-  });
+  const [gameQuery, setGameQuery] = useState<GameQuery>({});
+
+  const updateGameQuery = (updates: Partial<GameQuery>) => {
+    setGameQuery((currentQuery) => ({
+      ...currentQuery,
+      ...updates,
+    }));
+  };
 
   return (
     <Grid
@@ -28,26 +30,14 @@ function App() {
       }}
     >
       <GridItem area="nav">
-        <NavBar
-          onSearch={(searchText) =>
-            setGameQuery((currentQuery) => ({
-              ...currentQuery,
-              SearchText: searchText,
-            }))
-          }
-        />
+        <NavBar onSearch={(searchText) => updateGameQuery({ searchText })} />
       </GridItem>
 
       <Show above="lg">
         <GridItem area="aside" paddingX="5">
           <GenereList
-            selectedGenre={gameQuery.genre}
-            onSelectGenre={(genre) =>
-              setGameQuery((currentQuery) => ({
-                ...currentQuery,
-                genre,
-              }))
-            }
+            selectedGenreId={gameQuery.genreId}
+            onSelectGenre={(genre) => updateGameQuery({ genreId: genre.id })}
           />
         </GridItem>
       </Show>
@@ -58,23 +48,15 @@ function App() {
 
           <Flex gap="5" marginBottom={5}>
             <PlatformSelector
-              selectedPlatform={gameQuery.platform}
+              selectedPlatformId={gameQuery.platformId}
               onSelectPlatform={(platform) =>
-                setGameQuery((currentQuery) => ({
-                  ...currentQuery,
-                  platform,
-                }))
+                updateGameQuery({ platformId: platform.id })
               }
             />
 
             <SortSelector
-              sortOrder={gameQuery.sortOrder}
-              onSelectSortOrder={(sortOrder) =>
-                setGameQuery((currentQuery) => ({
-                  ...currentQuery,
-                  sortOrder,
-                }))
-              }
+              sortOrder={gameQuery.sortOrder ?? ""}
+              onSelectSortOrder={(sortOrder) => updateGameQuery({ sortOrder })}
             />
           </Flex>
         </Box>

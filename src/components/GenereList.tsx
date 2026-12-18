@@ -9,18 +9,19 @@ import {
 } from "@chakra-ui/react";
 import useGenres from "./hooks/useGenere";
 
-type Genre = NonNullable<ReturnType<typeof useGenres>["data"]>["results"][number];
+type Genre = NonNullable<
+  ReturnType<typeof useGenres>["data"]
+>["results"][number];
 
 interface Props {
+  selectedGenreId?: number;
   onSelectGenre: (genre: Genre) => void;
-  selectedGenre: Genre | null;
 }
-
 const getCroppedImageUrl = (imageBackground: string): string => {
   return imageBackground.replace("/media/", "/media/crop/600/400/");
 };
 
-const GenereList = ({ selectedGenre, onSelectGenre }: Props) => {
+const GenereList = ({ selectedGenreId, onSelectGenre }: Props) => {
   const { data, isLoading, error } = useGenres();
 
   if (error) return null;
@@ -35,7 +36,7 @@ const GenereList = ({ selectedGenre, onSelectGenre }: Props) => {
 
       <List>
         {data.results.map((genre) => {
-          const isSelected = genre.id === selectedGenre?.id;
+          const isSelected = genre.id === selectedGenreId;
 
           return (
             <ListItem key={genre.id} paddingY={3}>
